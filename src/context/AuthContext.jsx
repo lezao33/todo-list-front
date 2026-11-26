@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { registrarAoSessaoInvalida } from '../services/httpClient'
 import { usuarioService } from '../services/usuarioService'
-import { lerToken, persistirToken } from './authStorage'
+import { lerToken, persistirToken } from './AuthStorage'
 
 const AuthContext = createContext(null)
 
@@ -61,7 +61,9 @@ function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ usuario, carregando, login, logout, cadastrar }}>
+    <AuthContext.Provider
+      value={{ usuario, autenticado: Boolean(usuario), carregando, login, logout, cadastrar }}
+    >
       {children}
     </AuthContext.Provider>
   )
@@ -74,5 +76,5 @@ function useAuth() {
   }
   return contexto
 }
-
+// eslint-disable-next-line react-refresh/only-export-components
 export { AuthProvider, useAuth }
