@@ -1,0 +1,66 @@
+.card {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    margin: 300px auto;
+}
+
+.titulo {
+    font-family: var(--font-display);
+    font-weight: var(--Weight-bold);
+    font-size: var(--text-xl);
+    text-align: center;
+    margin: 0;
+    color: var(--text-heading);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.erroGeral {
+    color: var(--danger);
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+.rodape {
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--on-surface-muted);
+    margin: 0;
+}
+
+.rodape a {
+    color: var(--text-link);
+}
+
+.rodape a:hover {
+    color: var(--text-link-hover);
+}
+
+.campoSenha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.esqueciSenhaWrapper {
+  display: flex;
+
+}
+
+.esqueciSenha {
+  font-size: var(--text-xs);
+  color: var(--on-surface-muted);
+  text-decoration: none;
+}
+
+.esqueciSenha:hover {
+  color: var(--primary-dark-2);
+  text-decoration: underline;
+}
