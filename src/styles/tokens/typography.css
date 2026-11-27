@@ -11,7 +11,7 @@
 :root{
     --font-display: 'open-sans', ui-rounded, system-ui, sans-serif;
     --font-display_1: 'open-sans', ui-rounded, system-ui, sans-serif;
-    --font-body: 'nunito-Sans', ui-sans-serif;
+    --font-body: 'open-sans', ui-rounded, system-ui, sans-serif;
 
     --text-xs:0.75rem;
     --text-sm:0.85rem;
