@@ -1,40 +1,35 @@
-import { AlertTriangle, Calendar, CheckCircle2, ClipboardList, Clock, PartyPopper } from "lucide-react";
-import { Link, useNavigate } from 'react-router-dom';
-import { Card } from '../components/Card';
-import { EmptyState } from '../components/EmptyState';
-import { PageStateBoundary } from '../components/PageStateBoundary';
-import { PriorityBadge } from '../components/PriorityBadge';
-import { StatCard } from '../components/StatCard';
-import { useAuth } from '../context/AuthContext';
-import { useTasks } from '../hooks/useTasks';
-import { estaAtrasada, formatarPrazo } from '../utils/tasks';
-import styles from '../styles/pages/DashboardPage.module.css';
+import { AlertTriangle, Calendar, CheckCircle2, ClipboardList, Clock, PartyPopper } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Card } from '../components/Card'
+import { EmptyState } from '../components/EmptyState'
+import { PageStateBoundary } from '../components/PageStateBoundary'
+import { PriorityBadge } from '../components/PriorityBadge'
+import { StatCard } from '../components/StatCard'
+import { useAuth } from '../context/AuthContext'
+import { useResumo } from '../hooks/useResumo'
+import { useTasks } from '../hooks/useTasks'
+import { estaAtrasada, formatarPrazo } from '../utils/tasks'
+import styles from '../styles/pages/DashboardPage.module.css'
 
-const MAX_PROXIMAS = 5;
-
-function selecionarProximas(tasks) {
-  return tasks
-    .filter((task) => task.status === 'pendente')
-    .sort((a, b) => {
-      if (!a.prazo) return 1;
-      if (!b.prazo) return -1;
-      return new Date(a.prazo) - new Date(b.prazo);
-    })
-    .slice(0, MAX_PROXIMAS);
-}
+const MAX_PROXIMAS = 5
 
 function DashboardPage() {
-  const { usuario } = useAuth();
-  const navigate = useNavigate();
-  // Corrigido de 'dado' para 'dados'
-  const { dados: tasks, carregando, erro, recarregar } = useTasks();
-  
-  const primeiroNome = usuario?.nome?.split(' ')[0] ?? '';
-  const todas = tasks ?? [];
-  const concluidas = todas.filter((task) => task.status === 'concluida').length;
-  const pendentes = todas.length - concluidas;
-  const atrasadas = todas.filter(estaAtrasada).length;
-  const proximas = selecionarProximas(todas);
+  const { usuario } = useAuth()
+  const navigate = useNavigate()
+  const resumo = useResumo()
+  const proximasTarefas = useTasks({ status: 'pendente', ordenarPor: 'prazo', limite: MAX_PROXIMAS })
+
+  const carregando = resumo.carregando || proximasTarefas.carregando
+  const erro = resumo.erro || proximasTarefas.erro
+
+  function recarregar() {
+    resumo.recarregar()
+    proximasTarefas.recarregar()
+  }
+
+  const primeiroNome = usuario?.nome?.split(' ')[0] ?? ''
+  const numeros = resumo.dados ?? { total: 0, pendentes: 0, concluidas: 0, atrasadas: 0 }
+  const proximas = proximasTarefas.dados ?? []
 
   return (
     <div className={styles.wrapper}>
@@ -50,12 +45,10 @@ function DashboardPage() {
         mensagemCarregando="Carregando seu painel..."
       >
         <div className={styles.stats}>
-          <StatCard icon={ClipboardList} label="Total" value={todas.length} />
-          {/* Corrigido valeu -> value */}
-          <StatCard icon={Clock} label="Pendentes" value={pendentes} tone="primary" />
-          <StatCard icon={CheckCircle2} label="Concluídas" value={concluidas} tone="success" />
-          {/* Corrigido valeu -> value */}
-          <StatCard icon={AlertTriangle} label="Atrasadas" value={atrasadas} tone="danger" />
+          <StatCard icon={ClipboardList} label="Total" value={numeros.total} />
+          <StatCard icon={Clock} label="Pendentes" value={numeros.pendentes} tone="primary" />
+          <StatCard icon={CheckCircle2} label="Concluídas" value={numeros.concluidas} tone="success" />
+          <StatCard icon={AlertTriangle} label="Atrasadas" value={numeros.atrasadas} tone="danger" />
         </div>
 
         <Card className={styles.proximasCard}>
@@ -89,7 +82,7 @@ function DashboardPage() {
                 </li>
               ))}
             </ul>
-          ) : todas.length === 0 ? (
+          ) : numeros.total === 0 ? (
             <EmptyState
               icon={ClipboardList}
               title="Você ainda não tem tarefas"
@@ -109,7 +102,7 @@ function DashboardPage() {
         </Card>
       </PageStateBoundary>
     </div>
-  );
+  )
 }
 
-export { DashboardPage };
+export { DashboardPage }
