@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { taskService } from '../services/taskService';
-function useCriarTask(aoConcluir) {
-const { usuario } = useAuth()
-const [enviando, setEnviando] = useState(false)
-const [erro, setErro] = useState(null)
+import { useState } from 'react'
+import { taskService } from '../services/taskService'
 
-async function criar(dados) {
+function useCriarTask(aoConcluir) {
+  const [enviando, setEnviando] = useState(false)
+  const [erro, setErro] = useState(null)
+
+  async function criar(dados) {
     setEnviando(true)
     setErro(null)
     try {
-        const nova = await taskService.criar({ ...dados, usuarioId: usuario.id })
-        aoConcluir?.(nova)
-        return nova
+      const nova = await taskService.criar(dados)
+      aoConcluir?.(nova)
+      return nova
     } catch (e) {
       setErro(e)
-      throw e
+      return null
     } finally {
       setEnviando(false)
-    }  
+    }
+  }
+
+  return { criar, enviando, erro }
 }
 
-return { criar, enviando, erro}
-}
 export { useCriarTask }
