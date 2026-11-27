@@ -1,31 +1,55 @@
 .wrapper {
-    max-width: var(--container-now);
-    margin: 0 auto;
-    width: 100%;
-    padding: var(--space-8) var(--space-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+  padding: var(--space-8) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
 .cabecalho {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .titulo {
-    font-family: var(--font-display);
-    font-weight: var(--weight-bold);
-    font-size: var(--text-xl);
-    margin: 0;
-    color: var(--text-heading);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-2xl);
+  margin: 0;
+  color: var(--text-heading);
 }
 
 .subtitulo {
-    color: var(--on-surface-muted);
-    margin: 0;
+  color: var(--on-surface-muted);
+  font-size: var(--text-md);
+  margin: 0;
+}
+
+.card {
+  background: var(--card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  box-shadow: 0 4px 14px rgba(42, 77, 70, 0.05);
+}
+
+/* Suaviza as bordas amarelas fortes de inputs e selects dentro da página */
+.card input,
+.card select {
+  background: var(--background);
+  border-color: var(--border-subtle);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast), background var(--duration-fast);
+}
+
+.card input:focus,
+.card select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary-pressed);
+  box-shadow: 0 0 0 3px rgba(50, 141, 123, 0.14);
 }
 
 /* Rodapé da lista: quantas tarefas aparecem e o botão "Carregar mais". */
@@ -34,6 +58,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  padding-top: var(--space-2);
   color: var(--on-surface-muted);
   font-size: var(--text-sm);
 }

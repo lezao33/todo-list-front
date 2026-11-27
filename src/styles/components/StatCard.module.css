@@ -1,35 +1,91 @@
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 3px 12px;
-  border-radius: var(--radius-full);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stat-neutral-border);
+  background: var(--stat-neutral-bg);
+  box-shadow: 0 2px 10px rgba(42, 77, 70, 0.04);
+  transition: transform var(--duration-fast), box-shadow var(--duration-fast);
 }
 
-.neutral {
-  background: var(--surface);
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(42, 77, 70, 0.08);
+}
+
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--stat-neutral-accent);
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.valor {
+  font-family: var(--font-display);
+  font-size: var(--text-1xl);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  color: var(--stat-neutral-accent);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
   color: var(--on-surface-muted);
-  border: 1px solid var(--outline);
+}
+
+/* --- Variações de tom (tone) -------------------------------------------- */
+
+.default {
+  background: var(--stat-neutral-bg);
+  border-color: var(--stat-neutral-border);
+}
+
+.default .iconWrapper,
+.default .valor {
+  color: var(--stat-neutral-accent);
 }
 
 .primary {
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--stat-primary-bg);
+  border-color: var(--stat-primary-border);
 }
 
-.secondary {
-  background: var(--secondary);
-  color: var(--on-secondary);
-}
-
-.danger {
-  background: var(--danger);
-  color: var(--on-danger);
+.primary .iconWrapper,
+.primary .valor {
+  color: var(--stat-primary-accent);
 }
 
 .success {
-  background: var(--success);
-  color: var(--on-success);
+  background: var(--stat-success-bg);
+  border-color: var(--stat-success-border);
+}
+
+.success .iconWrapper,
+.success .valor {
+  color: var(--stat-success-accent);
+}
+
+.danger {
+  background: var(--stat-danger-bg);
+  border-color: var(--stat-danger-border);
+}
+
+.danger .iconWrapper,
+.danger .valor {
+  color: var(--stat-danger-accent);
 }

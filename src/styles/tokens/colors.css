@@ -37,4 +37,25 @@
     --accent-primary-hover: var(--primary-pressed);
     --accent-secondary: var(--secondary);
     --focus-ring: var(--primary) /*contorno de foco de teclado - acessibilidade*/
+
+/* --- Tokens adicionais para cartões suaves (Tinted Surfaces) ------------ */
+    --card-elevated: #fcfaf6;
+    --border-subtle: #dfd5c5;
+
+    --stat-neutral-bg: #faf7f2;
+    --stat-neutral-border: #dfd5c5;
+    --stat-neutral-accent: #2a4d46;
+
+    --stat-primary-bg: #fdf5e4;
+    --stat-primary-border: #edd39c;
+    --stat-primary-accent: #b87408;
+
+    --stat-success-bg: #e8f5ec;
+    --stat-success-border: #b6dfc2;
+    --stat-success-accent: #1e6b3b;
+
+    --stat-danger-bg: #fbeeed;
+    --stat-danger-border: #ebc2bf;
+    --stat-danger-accent: #b33639;
 }
+

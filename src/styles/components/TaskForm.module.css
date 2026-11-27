@@ -1,32 +1,50 @@
 .formulario {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .linha {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 @media (min-width: 768px) {
-    .linha {
-        flex-direction: row;
-    }
-    .linha > * {
-        flex: 1;
-    }
+  .linha {
+    flex-direction: row;
+  }
+  .linha > * {
+    flex: 1;
+  }
 }
 
 .erroGeral {
-    color: var(--danger);
-    font-size: var(--text-sm);
-    margin: 0;
+  color: var(--stat-danger-accent);
+  font-size: var(--text-sm);
+  margin: 0;
 }
 
 .acoes {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--space-3);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-top: var(--space-1);
+}
+
+.acoes button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--on-surface);
+  color: #ffffff;
+  border: 1px solid var(--on-surface);
+  transition: background var(--duration-fast), transform var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.acoes button:hover:not(:disabled) {
+  background: var(--primary-pressed);
+  border-color: var(--primary-pressed);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(42, 77, 70, 0.16);
 }

@@ -1,88 +1,102 @@
 .card {
-    padding: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(42, 77, 70, 0.04);
+  transition: transform var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast), background var(--duration-fast);
+}
+
+.card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 14px rgba(42, 77, 70, 0.08);
+  transform: translateY(-1px);
 }
 
 .concluida {
-    opacity:0.6;
+  background: var(--stat-success-bg);
+  border-color: var(--stat-success-border);
+  opacity: 0.85;
 }
 
 .linha {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .checkbox {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    accent-color: var(--primary);
-    border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--stat-success-accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
 }
 
 .info {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .titulo {
-    font-size: var(--text-md);
-    font-weight: var(--weight-medium);
-    color: var(--on-surface);
-    overflow-wrap: anywhere;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--on-surface);
+  overflow-wrap: anywhere;
 }
 
-.concluida .titulo{
-    text-decoration: line-through;
-    color: var(--on-surface-muted);
+.concluida .titulo {
+  text-decoration: line-through;
+  color: var(--on-surface-muted);
 }
 
 .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .prazo {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: var(--text-xs);
-    color: var(--on-surface-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--on-surface-muted);
 }
 
 .prazo svg {
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 .prazoAtrasado {
-    color: var(--danger);
-    font-weight: var(--weight-semibold);
+  color: var(--stat-danger-accent);
+  font-weight: var(--weight-semibold);
 }
 
 .acoes {
-    display: flex;
-    gap: var(--space-1);
-    flex-shrink: 0;
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
 }
 
 .erro {
-    color: var(--danger);
-    font-size: var(--text-sm);
-    margin: var(--space-2) 0 0;
+  color: var(--stat-danger-accent);
+  font-size: var(--text-sm);
+  margin: var(--space-2) 0 0;
 }
 
 .confirmacaoTexto {
-    color: var(--on-surface-muted);
-    margin: 0;
+  color: var(--on-surface-muted);
+  margin: 0;
 }
 
 .confirmacaoAcoes {
-    display: flex;
-    justify-content: flex-end;
-    gap: var(--space-3); 
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
 }
