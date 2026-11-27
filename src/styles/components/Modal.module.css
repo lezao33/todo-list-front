@@ -41,7 +41,7 @@
     appearance: none;
     background: var(--surface);
     border: 1px solid var(--outline);
-    color: var(on-surface);
+    color: var(--on-surface);
     width: 32px;
     height: 32px;
     border-radius: var(--radius-full);

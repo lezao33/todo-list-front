@@ -31,7 +31,7 @@
     box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
-.selectError {border-color: var(danger);}
+.selectError {border-color: var(--danger);}
 
 .errorText {
     font-size: var(--text-xs);
