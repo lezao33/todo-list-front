@@ -28,6 +28,12 @@
     text-align: left;
 }
 
+.erroGeral {
+    color: var(--danger);
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
 .rodape {
     font-size: var(--text-sm);
     margin: 0;

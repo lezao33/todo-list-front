@@ -7,6 +7,7 @@ import { LoginPage } from "../pages/LoginPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { RegisterPage } from "../pages/RegisterPage";
 import { RecuperarSenhaPage } from "../pages/RecuperarSenhaPage";
+import { RedefinirSenhaPage } from "../pages/RedefinirSenhaPage";
 import { RequireAuth } from "./guards/RequireAuth";
 import { DashboardPage } from "../pages/DashboardPage";
 import { TasksPage } from "../pages/TasksPage";
@@ -18,11 +19,12 @@ const routeConfig = [
         errorElement: <RouteErrorBoundary />,
         children: [
             { path: '/', element: <LandingPage /> },
-            { path: '/login', element:<LoginPage />},
-            { path: '/about', element: <About/> },
-            { path: '/cadastro', element: <RegisterPage />},
-            { path: '/*', element: <NotFoundPage />},
-            { path: '/recuperar-senha', element: <RecuperarSenhaPage />}
+            { path: '/login', element: <LoginPage /> },
+            { path: '/about', element: <About /> },
+            { path: '/cadastro', element: <RegisterPage /> },
+            { path: '/recuperar-senha', element: <RecuperarSenhaPage /> },
+            { path: '/redefinir-senha', element: <RedefinirSenhaPage /> },
+            { path: '/*', element: <NotFoundPage /> },
         ],
     },
     {
@@ -32,12 +34,13 @@ const routeConfig = [
             {
                 element: <AuthenticatedLayout />,
                 children: [
-                    { path: '/dashboard', element: <DashboardPage />},
-                    { path: '/tasks', element: <TasksPage />},
+                    { path: '/dashboard', element: <DashboardPage /> },
+                    { path: '/tasks', element: <TasksPage /> },
                     { path: '/analytics', element: <AnalyticsPage /> },
                 ],
             },
         ],
     },
 ]
+
 export { routeConfig }
